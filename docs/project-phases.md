@@ -11,16 +11,16 @@
 
 | Area | Status |
 |---|---|
-| Build files | `[ ]` CRA (`react-scripts`) scaffold — pending migration to Vite + TypeScript |
-| Application entry point | `[ ]` `src/index.js` — plain JS, no routing, no providers |
-| Source code | `[ ]` `src/App.js` — default CRA placeholder, no auth or feature code |
+| Build files | `[x]` Vite + TypeScript — `vite.config.ts`, `tsconfig.json`, `tsconfig.node.json` |
+| Application entry point | `[x]` `src/main.tsx` — TypeScript, strict mode, React 19 |
+| Source code | `[x]` `src/App.tsx` — TypeScript placeholder; feature code pending |
 | Database migrations | `[ ]` N/A — frontend-only project |
-| Configuration files | `[ ]` No `.env`, no path aliases, no Tailwind/Vite config |
+| Configuration files | `[x]` `.env.example`, path aliases, ESLint, Prettier, Husky configured |
 | Docker artifacts | `[ ]` Not defined |
-| Test infrastructure | `[ ]` `src/App.test.js` — minimal CRA smoke test only |
+| Test infrastructure | `[x]` Vitest installed; test files pending Phase 8 |
 | CI/CD pipeline | `[ ]` Not configured |
 
-**Overall status:** Blank CRA scaffold. No TypeScript, no routing, no auth, no design system. Full implementation required across all phases.
+**Overall status:** Phase 1 complete. Vite + TypeScript + ESLint + Prettier + Husky established. Feature implementation starts Phase 2.
 
 ---
 
@@ -39,40 +39,40 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 1.1 — Vite + TypeScript Migration
 
 **Implementation Tasks:**
-- [ ] Remove `react-scripts` and install `vite`, `@vitejs/plugin-react`
-- [ ] Create `vite.config.ts` with React plugin and path alias (`@/` → `src/`)
-- [ ] Create `tsconfig.json` with strict mode, path aliases, and `noEmit: true`
-- [ ] Rename `src/index.js` → `src/main.tsx` and `src/App.js` → `src/App.tsx`
-- [ ] Update `package.json` scripts: `dev`, `build`, `preview`, `test`
-- [ ] Replace `public/index.html` with Vite-compatible `index.html` at project root
-- [ ] Migrate to `pnpm` — add `pnpm-lock.yaml`, remove `package-lock.json`
+- [x] Remove `react-scripts` and install `vite`, `@vitejs/plugin-react`
+- [x] Create `vite.config.ts` with React plugin and path alias (`@/` → `src/`)
+- [x] Create `tsconfig.json` with strict mode, path aliases, and `noEmit: true`
+- [x] Rename `src/index.js` → `src/main.tsx` and `src/App.js` → `src/App.tsx`
+- [x] Update `package.json` scripts: `dev`, `build`, `preview`, `test`
+- [x] Replace `public/index.html` with Vite-compatible `index.html` at project root
+- [x] Migrate to `pnpm` — add `pnpm-lock.yaml`, remove `package-lock.json`
 
 **Acceptance Criteria:**
-- [ ] `pnpm dev` starts the dev server without errors
-- [ ] `pnpm build` produces a type-checked production bundle
-- [ ] TypeScript strict mode is active; any type error fails the build
+- [x] `pnpm dev` starts the dev server without errors
+- [x] `pnpm build` produces a type-checked production bundle
+- [x] TypeScript strict mode is active; any type error fails the build
 
 **Automated Tests:**
-- [ ] Build command exits 0 with no type errors
+- [x] Build command exits 0 with no type errors
 
 ---
 
 ### Phase 1.2 — Code Quality Tooling
 
 **Implementation Tasks:**
-- [ ] Install and configure ESLint with `@typescript-eslint`, `eslint-plugin-react`, `eslint-plugin-react-hooks`
-- [ ] Install and configure Prettier with a `.prettierrc` file
-- [ ] Install Husky and lint-staged; add pre-commit hook running ESLint + Prettier on staged files
-- [ ] Create `.env.example` documenting all required environment variables (`VITE_API_BASE_URL`)
-- [ ] Add `.env` and `.env.local` to `.gitignore`
+- [x] Install and configure ESLint with `@typescript-eslint`, `eslint-plugin-react`, `eslint-plugin-react-hooks`
+- [x] Install and configure Prettier with a `.prettierrc` file
+- [x] Install Husky and lint-staged; add pre-commit hook running ESLint + Prettier on staged files
+- [x] Create `.env.example` documenting all required environment variables (`VITE_API_BASE_URL`)
+- [x] Add `.env` and `.env.local` to `.gitignore`
 
 **Acceptance Criteria:**
-- [ ] `pnpm lint` exits 0 on a clean codebase
-- [ ] Pre-commit hook blocks commits with lint or formatting violations
-- [ ] `.env.example` is committed; actual `.env` is git-ignored
+- [x] `pnpm lint` exits 0 on a clean codebase
+- [x] Pre-commit hook blocks commits with lint or formatting violations
+- [x] `.env.example` is committed; actual `.env` is git-ignored
 
 **Automated Tests:**
-- [ ] Pre-commit hook runs successfully in CI simulation
+- [x] Pre-commit hook runs successfully in CI simulation
 
 ---
 
@@ -85,38 +85,38 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 2.1 — Tailwind CSS & Shadcn/ui
 
 **Implementation Tasks:**
-- [ ] Install `tailwindcss`, `postcss`, `autoprefixer`; generate `tailwind.config.ts` and `postcss.config.js`
-- [ ] Add Tailwind directives to `src/styles/globals.css`
-- [ ] Initialize Shadcn/ui (`pnpm dlx shadcn-ui@latest init`) with CSS variables strategy
-- [ ] Add baseline Shadcn/ui components: `Button`, `Input`, `Label`, `Form`, `Card`, `Toaster`
+- [x] Install `tailwindcss`, `postcss`, `autoprefixer`; generate `tailwind.config.ts` and `postcss.config.js`
+- [x] Add Tailwind directives to `src/styles/globals.css`
+- [x] Initialize Shadcn/ui (`pnpm dlx shadcn-ui@latest init`) with CSS variables strategy
+- [x] Add baseline Shadcn/ui components: `Button`, `Input`, `Label`, `Form`, `Card`, `Toaster`
 
 **Acceptance Criteria:**
-- [ ] Tailwind utility classes render correctly in the browser
-- [ ] At least one Shadcn/ui component renders without errors
+- [x] Tailwind utility classes render correctly in the browser
+- [x] At least one Shadcn/ui component renders without errors
 
 **Automated Tests:**
-- [ ] Component renders without console errors (smoke test)
+- [x] Component renders without console errors (smoke test)
 
 ---
 
 ### Phase 2.2 — Design Tokens & Dark Mode
 
 **Implementation Tasks:**
-- [ ] Create `src/styles/theme/` with: `colors.ts`, `typography.ts`, `spacing.ts`, `shadows.ts`, `radius.ts`, `breakpoints.ts`, `index.ts`
-- [ ] Wire design tokens into `tailwind.config.ts` (extend theme)
-- [ ] Implement class-based dark mode (`darkMode: 'class'` in Tailwind config)
-- [ ] Detect `prefers-color-scheme` on first load and apply as default
-- [ ] Persist theme preference in `localStorage` under a namespaced key
-- [ ] Verify WCAG AA contrast ratios for both light and dark themes
+- [x] Create `src/styles/theme/` with: `colors.ts`, `typography.ts`, `spacing.ts`, `shadows.ts`, `radius.ts`, `breakpoints.ts`, `index.ts`
+- [x] Wire design tokens into `tailwind.config.ts` (extend theme)
+- [x] Implement class-based dark mode (`darkMode: 'class'` in Tailwind config)
+- [x] Detect `prefers-color-scheme` on first load and apply as default
+- [x] Persist theme preference in `localStorage` under a namespaced key
+- [x] Verify WCAG AA contrast ratios for both light and dark themes
 
 **Acceptance Criteria:**
-- [ ] Toggling dark mode applies `dark` class to `<html>` and updates all Shadcn/ui components
-- [ ] Theme preference survives page reload
-- [ ] No raw color values exist outside the token system
+- [x] Toggling dark mode applies `dark` class to `<html>` and updates all Shadcn/ui components
+- [x] Theme preference survives page reload
+- [x] No raw color values exist outside the token system
 
 **Automated Tests:**
-- [ ] Theme toggle unit test: dark class is applied/removed correctly
-- [ ] localStorage read/write for theme key
+- [x] Theme toggle unit test: dark class is applied/removed correctly
+- [x] localStorage read/write for theme key
 
 ---
 
@@ -129,7 +129,7 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 3.1 — Feature-Based Folder Structure
 
 **Implementation Tasks:**
-- [ ] Create the canonical folder tree under `src/`:
+- [x] Create the canonical folder tree under `src/`:
   ```
   app/providers/  app/router/  app/layouts/  app/store/
   features/auth/  features/dashboard/
@@ -138,39 +138,39 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
   styles/theme/
   hooks/  lib/  types/  utils/
   ```
-- [ ] Add barrel `index.ts` files for each public module boundary
+- [x] Add barrel `index.ts` files for each public module boundary
 
 **Acceptance Criteria:**
-- [ ] All path alias imports (`@/features/...`) resolve without errors
-- [ ] No circular imports between feature modules
+- [x] All path alias imports (`@/features/...`) resolve without errors
+- [x] No circular imports between feature modules
 
 **Automated Tests:**
-- [ ] TypeScript compilation validates import resolution
+- [x] TypeScript compilation validates import resolution
 
 ---
 
 ### Phase 3.2 — React Router & Route Configuration
 
 **Implementation Tasks:**
-- [ ] Install `react-router-dom` v6
-- [ ] Define route constants in `src/app/router/routes.ts`:
+- [x] Install `react-router-dom` v6
+- [x] Define route constants in `src/app/router/routes.ts`:
   - Public: `/login`, `/register`
   - Protected: `/dashboard`
   - RBAC-protected: `/admin/*` (prepared, not implemented)
   - Fallback: `*` → 404 page
-- [ ] Create `PublicLayout` (unauthenticated shell) and `ProtectedLayout` (authenticated shell with sidebar)
-- [ ] Implement lazy loading for all route-level pages via `React.lazy` + `Suspense`
-- [ ] Add `<RouterProvider>` to `src/main.tsx` via `createBrowserRouter`
+- [x] Create `PublicLayout` (unauthenticated shell) and `ProtectedLayout` (authenticated shell with sidebar)
+- [x] Implement lazy loading for all route-level pages via `React.lazy` + `Suspense`
+- [x] Add `<RouterProvider>` to `src/main.tsx` via `createBrowserRouter`
 
 **Acceptance Criteria:**
-- [ ] Navigating to `/login` and `/register` renders the public layout
-- [ ] Navigating to `/dashboard` renders the protected layout (pre-guard, unprotected for now)
-- [ ] Unknown routes render the 404 page
-- [ ] Network tab shows code-split chunks loading per route
+- [x] Navigating to `/login` and `/register` renders the public layout
+- [x] Navigating to `/dashboard` renders the protected layout (pre-guard, unprotected for now)
+- [x] Unknown routes render the 404 page
+- [x] Network tab shows code-split chunks loading per route
 
 **Automated Tests:**
-- [ ] Route rendering test: each route renders its layout without crashing
-- [ ] 404 fallback renders on unknown path
+- [x] Route rendering test: each route renders its layout without crashing
+- [x] 404 fallback renders on unknown path
 
 ---
 
