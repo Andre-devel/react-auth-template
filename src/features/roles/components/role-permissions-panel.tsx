@@ -14,6 +14,7 @@ import {
   useRevokePermissionFromRole,
   usePermissions,
   useRolePermissions,
+  useRolePermissionsList,
 } from '@/features/roles/hooks'
 
 interface RolePermissionsPanelProps {
@@ -26,6 +27,9 @@ export function RolePermissionsPanel({ role }: RolePermissionsPanelProps) {
   const [permissionToRevoke, setPermissionToRevoke] = useState<Permission | null>(null)
 
   const { canGrantPermission, canRevokePermission } = useRolePermissions()
+  const { data: permissions = [], isLoading: isLoadingRolePermissions } = useRolePermissionsList(
+    role.id,
+  )
   const { data: availablePermissions = [], isLoading: isLoadingPermissions } = usePermissions()
 
   const assignPermission = useAssignPermissionToRole({
@@ -54,7 +58,15 @@ export function RolePermissionsPanel({ role }: RolePermissionsPanelProps) {
     revokePermission.mutate({ roleId: role.id, permissionId: permissionToRevoke.id })
   }
 
-  const { permissions } = role
+  if (isLoadingRolePermissions) {
+    return (
+      <div
+        className="h-20 rounded bg-muted animate-pulse"
+        aria-busy="true"
+        aria-label="Loading permissions"
+      />
+    )
+  }
 
   return (
     <>

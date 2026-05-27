@@ -1,5 +1,5 @@
 import { http, HttpResponse } from 'msw'
-import type { Permission, Role, PaginatedRoles } from '@/features/roles/types'
+import type { Permission, Role, PaginatedRoles, PaginatedPermissions } from '@/features/roles/types'
 
 export const MOCK_PERMISSION: Permission = {
   id: 'perm-1',
@@ -15,20 +15,30 @@ export const MOCK_PERMISSION_2: Permission = {
 
 export const MOCK_PERMISSIONS: Permission[] = [MOCK_PERMISSION, MOCK_PERMISSION_2]
 
+export const MOCK_PAGINATED_PERMISSIONS: PaginatedPermissions = {
+  content: MOCK_PERMISSIONS,
+  page: 0,
+  size: 20,
+  totalElements: 2,
+  totalPages: 1,
+}
+
 export const MOCK_ROLE: Role = {
   id: 'role-1',
   name: 'MODERATOR',
   description: 'Papel de moderação de conteúdo',
-  system: false,
-  permissions: [MOCK_PERMISSION],
+  systemRole: false,
+  permissionCount: 1,
+  createdAt: '2024-01-01T00:00:00Z',
 }
 
 export const MOCK_SYSTEM_ROLE: Role = {
   id: 'role-system-1',
   name: 'ADMIN',
   description: 'Papel de administrador',
-  system: true,
-  permissions: [],
+  systemRole: true,
+  permissionCount: 0,
+  createdAt: '2024-01-01T00:00:00Z',
 }
 
 export const MOCK_PAGINATED_ROLES: PaginatedRoles = {
@@ -40,8 +50,15 @@ export const MOCK_PAGINATED_ROLES: PaginatedRoles = {
 }
 
 export const rolesHandlers = [
+  http.get('*/roles/:roleId/permissions', ({ params }) => {
+    if (params.roleId === MOCK_ROLE.id) {
+      return HttpResponse.json([MOCK_PERMISSION])
+    }
+    return HttpResponse.json([])
+  }),
+
   http.get('*/permissions', () => {
-    return HttpResponse.json(MOCK_PERMISSIONS)
+    return HttpResponse.json(MOCK_PAGINATED_PERMISSIONS)
   }),
 
   http.get('*/roles', ({ request }) => {
@@ -84,8 +101,9 @@ export const rolesHandlers = [
       id: 'role-new',
       name: body.name,
       description: body.description ?? '',
-      system: false,
-      permissions: [],
+      systemRole: false,
+      permissionCount: 0,
+      createdAt: new Date().toISOString(),
     }
     return HttpResponse.json(created, { status: 201 })
   }),

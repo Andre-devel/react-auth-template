@@ -19,17 +19,18 @@ export function useLogin() {
   return useMutation<LoginResponse, NormalizedError, LoginFormValues>({
     mutationFn: (data) => loginApi(data),
     onSuccess: (data) => {
-      logger.log({ event: LOG_EVENTS.LOGIN_SUCCESS })
-      setToken(data.token)
-      const payload = decodeJwtPayload(data.token)
+      setToken(data.accessToken)
+      const payload = decodeJwtPayload(data.accessToken)
       if (payload) {
+        const permissions = payload.authorities ?? []
         setUser({
           id: payload.sub ?? '',
           email: payload.email ?? '',
           name: payload.name ?? '',
           roles: payload.roles ?? [],
-          permissions: payload.permissions ?? [],
+          permissions,
         })
+        logger.log({ event: LOG_EVENTS.LOGIN_SUCCESS, permissions })
       }
       const redirectTo = searchParams.get('redirect')
       navigate(redirectTo ? decodeURIComponent(redirectTo) : ROUTES.DASHBOARD, { replace: true })

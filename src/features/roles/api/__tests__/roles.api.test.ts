@@ -4,6 +4,7 @@ import { server } from '@/test/msw/server'
 import {
   getRoles,
   getRoleById,
+  getRolePermissions,
   createRole,
   updateRole,
   deleteRole,
@@ -12,7 +13,7 @@ import {
   assignRoleToUser,
   revokeRoleFromUser,
 } from '../roles.api'
-import { MOCK_ROLE, MOCK_PAGINATED_ROLES } from '@/test/handlers/roles.handlers'
+import { MOCK_ROLE, MOCK_PAGINATED_ROLES, MOCK_PERMISSION } from '@/test/handlers/roles.handlers'
 
 beforeEach(() => {
   server.resetHandlers()
@@ -46,7 +47,8 @@ describe('getRoleById', () => {
     const result = await getRoleById(MOCK_ROLE.id)
     expect(result.id).toBe(MOCK_ROLE.id)
     expect(result.name).toBe(MOCK_ROLE.name)
-    expect(result.permissions).toHaveLength(MOCK_ROLE.permissions.length)
+    expect(result.systemRole).toBe(MOCK_ROLE.systemRole)
+    expect(result.permissionCount).toBe(MOCK_ROLE.permissionCount)
   })
 
   it('rejects on 404 for unknown role', async () => {
@@ -54,11 +56,25 @@ describe('getRoleById', () => {
   })
 })
 
+describe('getRolePermissions', () => {
+  it('calls GET /roles/:roleId/permissions and returns permission array', async () => {
+    const result = await getRolePermissions(MOCK_ROLE.id)
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toBe(MOCK_PERMISSION.id)
+    expect(result[0].name).toBe(MOCK_PERMISSION.name)
+  })
+
+  it('returns empty array for role with no permissions', async () => {
+    const result = await getRolePermissions('role-system-1')
+    expect(result).toHaveLength(0)
+  })
+})
+
 describe('createRole', () => {
   it('calls POST /roles with correct payload and returns created role', async () => {
     const result = await createRole({ name: 'MODERATOR', description: 'Test role' })
     expect(result.name).toBe('MODERATOR')
-    expect(result.system).toBe(false)
+    expect(result.systemRole).toBe(false)
   })
 
   it('rejects with 409 when role name already exists', async () => {

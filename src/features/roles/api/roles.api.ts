@@ -1,6 +1,7 @@
 import { axiosInstance } from '@/services/http'
 import type {
   PaginatedRoles,
+  PaginatedPermissions,
   PaginationParams,
   Permission,
   Role,
@@ -51,6 +52,11 @@ export async function revokeRoleFromUser(userId: string, roleId: string): Promis
 }
 
 export async function getPermissions(): Promise<Permission[]> {
-  const response = await axiosInstance.get<Permission[]>('/permissions')
+  const response = await axiosInstance.get<PaginatedPermissions>('/permissions')
+  return response.data.content
+}
+
+export async function getRolePermissions(roleId: string): Promise<Permission[]> {
+  const response = await axiosInstance.get<Permission[]>(`/roles/${roleId}/permissions`)
   return response.data
 }

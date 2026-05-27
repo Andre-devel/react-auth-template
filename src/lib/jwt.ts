@@ -4,6 +4,8 @@ export interface JwtPayload {
   name?: string
   roles?: string[]
   permissions?: string[]
+  authorities?: string[]
+  token_type?: string
   exp?: number
   iat?: number
 }
@@ -12,7 +14,9 @@ export function decodeJwtPayload(token: string): JwtPayload | null {
   try {
     const segment = token.split('.')[1]
     if (!segment) return null
-    return JSON.parse(atob(segment)) as JwtPayload
+    const base64 = segment.replace(/-/g, '+').replace(/_/g, '/')
+    const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')
+    return JSON.parse(atob(padded)) as JwtPayload
   } catch {
     return null
   }

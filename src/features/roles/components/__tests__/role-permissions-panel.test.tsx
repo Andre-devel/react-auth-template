@@ -58,6 +58,7 @@ function renderPanel(role: Role) {
 
 async function openAssignModalAndWaitForOptions() {
   const user = userEvent.setup()
+  await waitFor(() => screen.getByRole('button', { name: /assign permission/i }))
   await user.click(screen.getByRole('button', { name: /assign permission/i }))
   await waitFor(() => screen.getByRole('dialog'))
   // Wait for the permissions list to load in the select
@@ -66,32 +67,40 @@ async function openAssignModalAndWaitForOptions() {
 }
 
 describe('RolePermissionsPanel — rendering', () => {
-  it('renders assigned permissions', () => {
+  it('renders assigned permissions', async () => {
     renderPanel(MOCK_ROLE)
 
-    expect(screen.getByText(MOCK_PERMISSION.name)).toBeTruthy()
-    expect(screen.getByText(MOCK_PERMISSION.description)).toBeTruthy()
+    await waitFor(() => {
+      expect(screen.getByText(MOCK_PERMISSION.name)).toBeTruthy()
+      expect(screen.getByText(MOCK_PERMISSION.description)).toBeTruthy()
+    })
   })
 
-  it('renders Assign Permission button when permissions are present', () => {
+  it('renders Assign Permission button when permissions are present', async () => {
     renderPanel(MOCK_ROLE)
 
-    expect(screen.getByRole('button', { name: /assign permission/i })).toBeTruthy()
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /assign permission/i })).toBeTruthy()
+    })
   })
 
-  it('renders empty state with Assign Permission button when no permissions', () => {
+  it('renders empty state with Assign Permission button when no permissions', async () => {
     renderPanel(MOCK_SYSTEM_ROLE)
 
-    expect(screen.getByText(/no permissions assigned/i)).toBeTruthy()
-    expect(screen.getByRole('button', { name: /assign permission/i })).toBeTruthy()
+    await waitFor(() => {
+      expect(screen.getByText(/no permissions assigned/i)).toBeTruthy()
+      expect(screen.getByRole('button', { name: /assign permission/i })).toBeTruthy()
+    })
   })
 
-  it('renders Remove button per assigned permission', () => {
+  it('renders Remove button per assigned permission', async () => {
     renderPanel(MOCK_ROLE)
 
-    expect(
-      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
-    ).toBeTruthy()
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+      ).toBeTruthy()
+    })
   })
 })
 
@@ -100,6 +109,7 @@ describe('RolePermissionsPanel — assign permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() => screen.getByRole('button', { name: /assign permission/i }))
     await user.click(screen.getByRole('button', { name: /assign permission/i }))
 
     await waitFor(() => {
@@ -189,6 +199,7 @@ describe('RolePermissionsPanel — assign permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() => screen.getByRole('button', { name: /assign permission/i }))
     await user.click(screen.getByRole('button', { name: /assign permission/i }))
     await waitFor(() => screen.getByRole('dialog'))
 
@@ -206,6 +217,9 @@ describe('RolePermissionsPanel — revoke permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() =>
+      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+    )
     await user.click(
       screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
     )
@@ -219,6 +233,9 @@ describe('RolePermissionsPanel — revoke permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() =>
+      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+    )
     await user.click(
       screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
     )
@@ -236,6 +253,9 @@ describe('RolePermissionsPanel — revoke permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() =>
+      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+    )
     await user.click(
       screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
     )
@@ -254,6 +274,9 @@ describe('RolePermissionsPanel — revoke permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() =>
+      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+    )
     await user.click(
       screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
     )
@@ -279,6 +302,9 @@ describe('RolePermissionsPanel — revoke permission', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() =>
+      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+    )
     await user.click(
       screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
     )
@@ -327,40 +353,49 @@ describe('RolePermissionsPanel — permission-aware rendering', () => {
     ).toBeNull()
   })
 
-  it('Assign Permission button is visible when user has permission:grant', () => {
+  it('Assign Permission button is visible when user has permission:grant', async () => {
     renderPanel(MOCK_ROLE)
-    expect(screen.getByRole('button', { name: /assign permission/i })).toBeTruthy()
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /assign permission/i })).toBeTruthy()
+    })
   })
 
-  it('Remove button is visible when user has permission:revoke', () => {
+  it('Remove button is visible when user has permission:revoke', async () => {
     renderPanel(MOCK_ROLE)
-    expect(
-      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
-    ).toBeTruthy()
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+      ).toBeTruthy()
+    })
   })
 })
 
 describe('RolePermissionsPanel — Phase 9 accessibility', () => {
-  it('Assign Permission button meets 44px touch target (min-h-[44px])', () => {
+  it('Assign Permission button meets 44px touch target (min-h-[44px])', async () => {
     renderPanel(MOCK_ROLE)
 
-    expect(screen.getByRole('button', { name: /assign permission/i }).className).toContain(
-      'min-h-[44px]',
-    )
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: /assign permission/i }).className).toContain(
+        'min-h-[44px]',
+      )
+    })
   })
 
-  it('Remove button per permission meets 44px touch target (min-h-[44px])', () => {
+  it('Remove button per permission meets 44px touch target (min-h-[44px])', async () => {
     renderPanel(MOCK_ROLE)
 
-    expect(
-      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }).className,
-    ).toContain('min-h-[44px]')
+    await waitFor(() => {
+      expect(
+        screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }).className,
+      ).toContain('min-h-[44px]')
+    })
   })
 
   it('Escape key closes the assign permission modal', async () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() => screen.getByRole('button', { name: /assign permission/i }))
     await user.click(screen.getByRole('button', { name: /assign permission/i }))
     await waitFor(() => screen.getByRole('dialog'))
 
@@ -375,6 +410,9 @@ describe('RolePermissionsPanel — Phase 9 accessibility', () => {
     const user = userEvent.setup()
     renderPanel(MOCK_ROLE)
 
+    await waitFor(() =>
+      screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
+    )
     await user.click(
       screen.getByRole('button', { name: `Remove permission ${MOCK_PERMISSION.name}` }),
     )
@@ -387,9 +425,11 @@ describe('RolePermissionsPanel — Phase 9 accessibility', () => {
     })
   })
 
-  it('permission list has accessible aria-label', () => {
+  it('permission list has accessible aria-label', async () => {
     renderPanel(MOCK_ROLE)
 
-    expect(screen.getByRole('list', { name: /assigned permissions/i })).toBeTruthy()
+    await waitFor(() => {
+      expect(screen.getByRole('list', { name: /assigned permissions/i })).toBeTruthy()
+    })
   })
 })

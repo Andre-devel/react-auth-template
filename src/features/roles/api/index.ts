@@ -10,4 +10,5 @@ export {
   assignRoleToUser,
   revokeRoleFromUser,
   getPermissions,
+  getRolePermissions,
 } from './roles.api'

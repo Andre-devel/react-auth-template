@@ -21,7 +21,7 @@ export function RoleCard({ role }: RoleCardProps) {
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
               <span className="font-medium text-foreground truncate">{role.name}</span>
-              {role.system && (
+              {role.systemRole && (
                 <span className="shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold text-muted-foreground">
                   System
                 </span>

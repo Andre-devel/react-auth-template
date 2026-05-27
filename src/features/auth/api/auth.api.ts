@@ -3,7 +3,9 @@ import type { LoginFormValues } from '@/features/auth/schemas/login.schema'
 import type { RegisterFormValues } from '@/features/auth/schemas/register.schema'
 
 export interface LoginResponse {
-  token: string
+  accessToken: string
+  tokenType: string
+  expiresInSeconds: number
 }
 
 export interface RegisterResponse {

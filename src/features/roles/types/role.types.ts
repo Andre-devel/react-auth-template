@@ -8,12 +8,21 @@ export interface Role {
   id: string
   name: string
   description: string
-  system: boolean
-  permissions: Permission[]
+  systemRole: boolean
+  permissionCount: number
+  createdAt: string
 }
 
 export interface PaginatedRoles {
   content: Role[]
+  page: number
+  size: number
+  totalElements: number
+  totalPages: number
+}
+
+export interface PaginatedPermissions {
+  content: Permission[]
   page: number
   size: number
   totalElements: number

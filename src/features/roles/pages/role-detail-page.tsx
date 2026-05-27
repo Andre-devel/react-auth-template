@@ -103,7 +103,7 @@ export default function RoleDetailPage() {
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <CardTitle>{role.name}</CardTitle>
-                  {role.system && (
+                  {role.systemRole && (
                     <span
                       className="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold text-muted-foreground"
                       aria-label="System role"
@@ -129,7 +129,7 @@ export default function RoleDetailPage() {
                 )}
 
                 {canDeleteRole &&
-                  (role.system ? (
+                  (role.systemRole ? (
                     <Tooltip>
                       <TooltipTrigger asChild>
                         <span tabIndex={0} className="inline-flex">

@@ -2,6 +2,7 @@ export type {
   Permission,
   Role,
   PaginatedRoles,
+  PaginatedPermissions,
   PaginationParams,
   CreateRolePayload,
   UpdateRolePayload,
