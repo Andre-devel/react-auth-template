@@ -1,70 +1,101 @@
-# Getting Started with Create React App
+# react-auth-template
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A production-ready React authentication template with JWT support, protected routing, and a clean feature-based architecture.
 
-## Available Scripts
+## Tech Stack
 
-In the project directory, you can run:
+| Layer | Library |
+|---|---|
+| UI | React 19 + TypeScript |
+| Build | Vite 6 |
+| Routing | React Router v7 |
+| Server state | TanStack Query v5 |
+| Client state | Zustand v5 |
+| HTTP | Axios (with JWT interceptor) |
+| Forms | React Hook Form + Zod |
+| Styling | Tailwind CSS v3 + Radix UI |
+| Toasts | Sonner |
+| Testing | Vitest + Testing Library + MSW |
+| Linting | ESLint + Prettier + Husky |
 
-### `npm start`
+## Getting Started
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Prerequisites:** Node.js 20+, [pnpm](https://pnpm.io/)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```bash
+pnpm install
+```
 
-### `npm test`
+Copy the environment file and set your backend URL:
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+cp .env.example .env.local
+```
 
-### `npm run build`
+```env
+# .env.local
+VITE_API_BASE_URL=http://localhost:8080/api
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Start the dev server:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+pnpm dev
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app runs at `http://localhost:5173`. API requests to `/api/*` are proxied to `http://localhost:8080` automatically (no CORS issues in development).
 
-### `npm run eject`
+## Scripts
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start dev server |
+| `pnpm build` | Type-check + production build |
+| `pnpm build:analyze` | Build with bundle size report (`stats.html`) |
+| `pnpm preview` | Preview production build locally |
+| `pnpm test` | Run tests in watch mode |
+| `pnpm test:run` | Run tests once (CI) |
+| `pnpm test:coverage` | Run tests with coverage report |
+| `pnpm lint` | Lint source files (zero warnings allowed) |
+| `pnpm lint:fix` | Lint and auto-fix |
+| `pnpm format` | Format source files with Prettier |
+| `pnpm format:check` | Check formatting without writing |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Project Structure
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```
+src/
+├── app/
+│   ├── layouts/          # Protected and public layout wrappers
+│   ├── providers/        # React context providers (auth, query)
+│   ├── router/           # Route definitions and auth guards
+│   └── store/            # Global store setup
+├── components/
+│   └── feedback/         # Error boundary, forbidden page
+├── features/
+│   └── auth/
+│       ├── api/          # Login / register API calls
+│       ├── hooks/        # Auth-related hooks
+│       ├── pages/        # Login and register pages
+│       ├── schemas/      # Zod validation schemas
+│       ├── store/        # Auth Zustand store (token, user)
+│       └── types/        # Auth domain types
+├── lib/                  # jwt, logger, toast utilities
+├── services/
+│   └── http/             # Axios instance with JWT + 401 interceptors
+└── test/                 # Test utilities and MSW handlers
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## Authentication Flow
 
-## Learn More
+1. User submits credentials → `POST /api/auth/login`
+2. JWT token stored in Zustand (`useAuthStore`)
+3. Axios request interceptor attaches `Authorization: Bearer <token>` to every request
+4. On 401 response, the interceptor clears the session and redirects to `/login`
+5. Protected routes check auth state via the router guard before rendering
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Environment Variables
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_API_BASE_URL` | Yes | Base URL of the backend REST API (e.g. `http://localhost:8080/api`) |

@@ -183,63 +183,63 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 4.1 — Zustand Auth Store
 
 **Implementation Tasks:**
-- [ ] Install `zustand`
-- [ ] Create `src/features/auth/store/auth.store.ts` with slices: `token`, `user`, `isAuthenticated`, `roles`, `theme`
-- [ ] Implement actions: `setToken`, `setUser`, `clearSession`, `setTheme`
-- [ ] Integrate `persist` middleware for `localStorage` token and theme keys (namespaced)
-- [ ] Create `src/app/store/index.ts` as a re-export barrel
+- [x] Install `zustand`
+- [x] Create `src/features/auth/store/auth.store.ts` with slices: `token`, `user`, `isAuthenticated`, `roles`, `theme`
+- [x] Implement actions: `setToken`, `setUser`, `clearSession`, `setTheme`
+- [x] Integrate `persist` middleware for `localStorage` token and theme keys (namespaced)
+- [x] Create `src/app/store/index.ts` as a re-export barrel
 
 **Acceptance Criteria:**
-- [ ] Auth store initializes from `localStorage` on app load
-- [ ] `clearSession` removes all persisted state from `localStorage`
-- [ ] Theme state in auth store is in sync with Phase 2.2 dark mode implementation
+- [x] Auth store initializes from `localStorage` on app load
+- [x] `clearSession` removes all persisted state from `localStorage`
+- [x] Theme state in auth store is in sync with Phase 2.2 dark mode implementation
 
 **Automated Tests:**
-- [ ] Unit: `setToken` → `isAuthenticated` becomes `true`
-- [ ] Unit: `clearSession` → `token` is `null`, `isAuthenticated` is `false`
-- [ ] Unit: persist middleware writes to and reads from `localStorage`
+- [x] Unit: `setToken` → `isAuthenticated` becomes `true`
+- [x] Unit: `clearSession` → `token` is `null`, `isAuthenticated` is `false`
+- [x] Unit: persist middleware writes to and reads from `localStorage`
 
 ---
 
 ### Phase 4.2 — Axios HTTP Client
 
 **Implementation Tasks:**
-- [ ] Install `axios`
-- [ ] Create `src/services/http/axios.instance.ts` with base URL from `VITE_API_BASE_URL`
-- [ ] Add request interceptor: inject `Authorization: Bearer <token>` from auth store
-- [ ] Add response interceptor: normalize errors into `{ status, errorCode, message, correlationId }`
-- [ ] Handle 401 globally: clear session, invalidate query cache, redirect to `/login`, show session-expired toast
-- [ ] Add de-duplication guard to prevent multiple 401 redirects from concurrent requests
-- [ ] Configure global timeout
+- [x] Install `axios`
+- [x] Create `src/services/http/axios.instance.ts` with base URL from `VITE_API_BASE_URL`
+- [x] Add request interceptor: inject `Authorization: Bearer <token>` from auth store
+- [x] Add response interceptor: normalize errors into `{ status, errorCode, message, correlationId }`
+- [x] Handle 401 globally: clear session, invalidate query cache, redirect to `/login`, show session-expired toast
+- [x] Add de-duplication guard to prevent multiple 401 redirects from concurrent requests
+- [x] Configure global timeout
 
 **Acceptance Criteria:**
-- [ ] Every authenticated request includes the `Authorization` header
-- [ ] A simulated 401 response clears state and redirects to `/login`
-- [ ] Concurrent 401 responses only trigger one redirect
-- [ ] Token value never appears in logged error objects
+- [x] Every authenticated request includes the `Authorization` header
+- [x] A simulated 401 response clears state and redirects to `/login`
+- [x] Concurrent 401 responses only trigger one redirect
+- [x] Token value never appears in logged error objects
 
 **Automated Tests:**
-- [ ] Unit: request interceptor attaches `Authorization` header when token is present
-- [ ] Unit: response interceptor normalizes error shape
-- [ ] Unit: 401 handler fires `clearSession` exactly once for concurrent failures
+- [x] Unit: request interceptor attaches `Authorization` header when token is present
+- [x] Unit: response interceptor normalizes error shape
+- [x] Unit: 401 handler fires `clearSession` exactly once for concurrent failures
 
 ---
 
 ### Phase 4.3 — TanStack Query Setup
 
 **Implementation Tasks:**
-- [ ] Install `@tanstack/react-query` and `@tanstack/react-query-devtools`
-- [ ] Create `src/app/providers/query-provider.tsx` with a configured `QueryClient`
-- [ ] Set global defaults: `staleTime`, `retry` strategy, `onError` pipeline
-- [ ] Add devtools only in development mode
-- [ ] Export `queryClient` instance for imperative cache invalidation (e.g., on logout)
+- [x] Install `@tanstack/react-query` and `@tanstack/react-query-devtools`
+- [x] Create `src/app/providers/query-provider.tsx` with a configured `QueryClient`
+- [x] Set global defaults: `staleTime`, `retry` strategy, `onError` pipeline
+- [x] Add devtools only in development mode
+- [x] Export `queryClient` instance for imperative cache invalidation (e.g., on logout)
 
 **Acceptance Criteria:**
-- [ ] `QueryClientProvider` wraps the entire app
-- [ ] React Query Devtools visible in development, absent in production build
+- [x] `QueryClientProvider` wraps the entire app
+- [x] React Query Devtools visible in development, absent in production build
 
 **Automated Tests:**
-- [ ] Query provider renders children without errors
+- [x] Query provider renders children without errors
 
 ---
 
@@ -252,71 +252,71 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 5.1 — Login
 
 **Implementation Tasks:**
-- [ ] Create `src/features/auth/schemas/login.schema.ts` (Zod: `email`, `password`)
-- [ ] Create `src/features/auth/api/auth.api.ts` with `POST /auth/login` via Axios instance
-- [ ] Create `src/features/auth/hooks/use-login.ts` (TanStack Query mutation)
-- [ ] Build `LoginPage` with React Hook Form + Zod resolver:
+- [x] Create `src/features/auth/schemas/login.schema.ts` (Zod: `email`, `password`)
+- [x] Create `src/features/auth/api/auth.api.ts` with `POST /auth/login` via Axios instance
+- [x] Create `src/features/auth/hooks/use-login.ts` (TanStack Query mutation)
+- [x] Build `LoginPage` with React Hook Form + Zod resolver:
   - Inline validation errors
   - Loading/disabled state on submit
   - API error toast via Sonner on failure
   - Redirect to `/dashboard` on success
-- [ ] On success: store token via auth store (never direct `localStorage` from component), load user context
-- [ ] Redirect already-authenticated users away from `/login`
+- [x] On success: store token via auth store (never direct `localStorage` from component), load user context
+- [x] Redirect already-authenticated users away from `/login`
 
 **Acceptance Criteria:**
-- [ ] Form blocks submission when fields are invalid (client-side)
-- [ ] Successful login stores token, populates auth store, redirects to `/dashboard`
-- [ ] 401 response shows generic error toast (no credential detail exposed)
-- [ ] Submit button is disabled and shows spinner during request
-- [ ] JWT never appears in URL, console log, or error state
+- [x] Form blocks submission when fields are invalid (client-side)
+- [x] Successful login stores token, populates auth store, redirects to `/dashboard`
+- [x] 401 response shows generic error toast (no credential detail exposed)
+- [x] Submit button is disabled and shows spinner during request
+- [x] JWT never appears in URL, console log, or error state
 
 **Automated Tests:**
-- [ ] Unit: Zod schema rejects empty email, short password
-- [ ] Unit: `use-login` mutation calls `POST /auth/login` with correct payload
-- [ ] Integration: login form → success flow → auth store populated
-- [ ] Integration: login form → 401 response → error toast rendered
+- [x] Unit: Zod schema rejects empty email, short password
+- [x] Unit: `use-login` mutation calls `POST /auth/login` with correct payload
+- [x] Integration: login form → success flow → auth store populated
+- [x] Integration: login form → 401 response → error toast rendered
 
 ---
 
 ### Phase 5.2 — Registration
 
 **Implementation Tasks:**
-- [ ] Create `src/features/auth/schemas/register.schema.ts` (Zod: `name`, `email`, `password`, `confirmPassword` with `.refine` match check)
-- [ ] Create `POST /auth/register` API call in `auth.api.ts`
-- [ ] Create `src/features/auth/hooks/use-register.ts`
-- [ ] Build `RegisterPage` with full form validation, loading state, and success/error feedback
-- [ ] Handle auto-login on registration if API returns a token (same flow as login)
+- [x] Create `src/features/auth/schemas/register.schema.ts` (Zod: `name`, `email`, `password`, `confirmPassword` with `.refine` match check)
+- [x] Create `POST /auth/register` API call in `auth.api.ts`
+- [x] Create `src/features/auth/hooks/use-register.ts`
+- [x] Build `RegisterPage` with full form validation, loading state, and success/error feedback
+- [x] Handle auto-login on registration if API returns a token (same flow as login)
 
 **Acceptance Criteria:**
-- [ ] Password mismatch caught at schema level before API call
-- [ ] Email-already-in-use API error shown as inline form error
-- [ ] Submit button disabled during request
+- [x] Password mismatch caught at schema level before API call
+- [x] Email-already-in-use API error shown as inline form error
+- [x] Submit button disabled during request
 
 **Automated Tests:**
-- [ ] Unit: Zod schema rejects password mismatch
-- [ ] Unit: `use-register` mutation fires correct endpoint
-- [ ] Integration: successful registration shows feedback or redirects
+- [x] Unit: Zod schema rejects password mismatch
+- [x] Unit: `use-register` mutation fires correct endpoint
+- [x] Integration: successful registration shows feedback or redirects
 
 ---
 
 ### Phase 5.3 — Logout & Session Restoration
 
 **Implementation Tasks:**
-- [ ] Create `src/features/auth/hooks/use-logout.ts`: clear token, clear auth store, invalidate query cache, redirect to `/login`
-- [ ] Add logout action to the protected layout header/sidebar
-- [ ] Implement session restoration in `src/app/providers/auth-provider.tsx`: on mount, read stored token → validate → populate store or clear and redirect
-- [ ] Session restoration must complete before any protected route renders (loading gate)
+- [x] Create `src/features/auth/hooks/use-logout.ts`: clear token, clear auth store, invalidate query cache, redirect to `/login`
+- [x] Add logout action to the protected layout header/sidebar
+- [x] Implement session restoration in `src/app/providers/auth-provider.tsx`: on mount, read stored token → validate → populate store or clear and redirect
+- [x] Session restoration must complete before any protected route renders (loading gate)
 
 **Acceptance Criteria:**
-- [ ] Logout clears all persisted auth data and lands user on `/login`
-- [ ] Returning user with valid token is taken to `/dashboard` without re-authenticating
-- [ ] Returning user with expired/invalid token is redirected to `/login`
-- [ ] No protected route flickers or renders before session restoration completes
+- [x] Logout clears all persisted auth data and lands user on `/login`
+- [x] Returning user with valid token is taken to `/dashboard` without re-authenticating
+- [x] Returning user with expired/invalid token is redirected to `/login`
+- [x] No protected route flickers or renders before session restoration completes
 
 **Automated Tests:**
-- [ ] Unit: `use-logout` calls `clearSession` and invalidates query cache
-- [ ] Unit: session restoration loads store when valid token found in `localStorage`
-- [ ] Unit: session restoration clears store and redirects when token is absent
+- [x] Unit: `use-logout` calls `clearSession` and invalidates query cache
+- [x] Unit: session restoration loads store when valid token found in `localStorage`
+- [x] Unit: session restoration clears store and redirects when token is absent
 
 ---
 
@@ -329,38 +329,38 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 6.1 — Protected Route Guard
 
 **Implementation Tasks:**
-- [ ] Create `src/app/router/guards/auth-guard.tsx`: if not authenticated, redirect to `/login` with optional `?redirect=` param
-- [ ] Wrap all protected routes with `AuthGuard` in the router configuration
-- [ ] Preserve the requested URL for post-login redirect
+- [x] Create `src/app/router/guards/auth-guard.tsx`: if not authenticated, redirect to `/login` with optional `?redirect=` param
+- [x] Wrap all protected routes with `AuthGuard` in the router configuration
+- [x] Preserve the requested URL for post-login redirect
 
 **Acceptance Criteria:**
-- [ ] Unauthenticated access to `/dashboard` redirects to `/login`
-- [ ] After login, user is redirected to the originally requested path
-- [ ] Authenticated users cannot access `/login` or `/register` (redirected to `/dashboard`)
+- [x] Unauthenticated access to `/dashboard` redirects to `/login`
+- [x] After login, user is redirected to the originally requested path
+- [x] Authenticated users cannot access `/login` or `/register` (redirected to `/dashboard`)
 
 **Automated Tests:**
-- [ ] Unit: `AuthGuard` redirects to `/login` when `isAuthenticated` is `false`
-- [ ] Unit: `AuthGuard` renders children when `isAuthenticated` is `true`
-- [ ] Integration: full redirect flow preserves `?redirect` param through login
+- [x] Unit: `AuthGuard` redirects to `/login` when `isAuthenticated` is `false`
+- [x] Unit: `AuthGuard` renders children when `isAuthenticated` is `true`
+- [x] Integration: full redirect flow preserves `?redirect` param through login
 
 ---
 
 ### Phase 6.2 — RBAC-Ready Route Authorization
 
 **Implementation Tasks:**
-- [ ] Create `src/app/router/guards/role-guard.tsx`: accepts `requiredRoles` prop; redirects to `/dashboard` if user lacks the role
-- [ ] Add `roles` field to the auth store user type
-- [ ] Wrap `/admin/*` routes with `RoleGuard` (prepared but not yet functional without a backend)
-- [ ] Create a `403` page component
+- [x] Create `src/app/router/guards/role-guard.tsx`: accepts `requiredRoles` prop; redirects to `/dashboard` if user lacks the role
+- [x] Add `roles` field to the auth store user type
+- [x] Wrap `/admin/*` routes with `RoleGuard` (prepared but not yet functional without a backend)
+- [x] Create a `403` page component
 
 **Acceptance Criteria:**
-- [ ] `RoleGuard` renders children for users with the required role
-- [ ] `RoleGuard` redirects to `/dashboard` for users without the required role
-- [ ] The guard pattern is extensible: adding a new protected role requires only a route-level change
+- [x] `RoleGuard` renders children for users with the required role
+- [x] `RoleGuard` redirects to `/dashboard` for users without the required role
+- [x] The guard pattern is extensible: adding a new protected role requires only a route-level change
 
 **Automated Tests:**
-- [ ] Unit: `RoleGuard` allows access when role matches
-- [ ] Unit: `RoleGuard` redirects when role does not match
+- [x] Unit: `RoleGuard` allows access when role matches
+- [x] Unit: `RoleGuard` redirects when role does not match
 
 ---
 
@@ -373,36 +373,36 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 7.1 — Toast Notifications
 
 **Implementation Tasks:**
-- [ ] Install `sonner` and add `<Toaster>` to the app root (inside providers)
-- [ ] Create `src/lib/toast.ts` as a thin typed wrapper: `toast.success`, `toast.error`, `toast.warn`, `toast.info`
-- [ ] All feature hooks must call toast through this wrapper only (never import Sonner directly in feature code)
-- [ ] Ensure toasts are announced to screen readers via ARIA live regions (Sonner default)
+- [x] Install `sonner` and add `<Toaster>` to the app root (inside providers)
+- [x] Create `src/lib/toast.ts` as a thin typed wrapper: `toast.success`, `toast.error`, `toast.warn`, `toast.info`
+- [x] All feature hooks must call toast through this wrapper only (never import Sonner directly in feature code)
+- [x] Ensure toasts are announced to screen readers via ARIA live regions (Sonner default)
 
 **Acceptance Criteria:**
-- [ ] Success, error, warning, and info toasts render with consistent styling
-- [ ] Toasts are non-blocking and auto-dismiss
-- [ ] No raw Sonner import appears in feature or component code
+- [x] Success, error, warning, and info toasts render with consistent styling
+- [x] Toasts are non-blocking and auto-dismiss
+- [x] No raw Sonner import appears in feature or component code
 
 **Automated Tests:**
-- [ ] Unit: `toast.error` calls Sonner with the correct arguments
+- [x] Unit: `toast.error` calls Sonner with the correct arguments
 
 ---
 
 ### Phase 7.2 — Error Boundaries & Structured Logging
 
 **Implementation Tasks:**
-- [ ] Create `src/components/feedback/error-boundary.tsx` wrapping route-level subtrees
-- [ ] Create `src/lib/logger.ts`: structured JSON logger that accepts `{ event, correlationId, ...meta }` — strips token and PII before output
-- [ ] Log events: `LOGIN_SUCCESS`, `LOGIN_FAILURE`, `LOGOUT`, `SESSION_RESTORED`, `SESSION_EXPIRED`, `UNAUTHORIZED_ROUTE_ACCESS_ATTEMPT`, `FORBIDDEN_ROUTE_ACCESS_ATTEMPT`
+- [x] Create `src/components/feedback/error-boundary.tsx` wrapping route-level subtrees
+- [x] Create `src/lib/logger.ts`: structured JSON logger that accepts `{ event, correlationId, ...meta }` — strips token and PII before output
+- [x] Log events: `LOGIN_SUCCESS`, `LOGIN_FAILURE`, `LOGOUT`, `SESSION_RESTORED`, `SESSION_EXPIRED`, `UNAUTHORIZED_ROUTE_ACCESS_ATTEMPT`, `FORBIDDEN_ROUTE_ACCESS_ATTEMPT`
 
 **Acceptance Criteria:**
-- [ ] A rendering error in one route does not crash the entire app
-- [ ] All specified auth events are logged with correlation IDs, never with token values
-- [ ] Logger output is JSON format
+- [x] A rendering error in one route does not crash the entire app
+- [x] All specified auth events are logged with correlation IDs, never with token values
+- [x] Logger output is JSON format
 
 **Automated Tests:**
-- [ ] Unit: `ErrorBoundary` catches a thrown error and renders fallback UI
-- [ ] Unit: `logger` strips `token` field before output
+- [x] Unit: `ErrorBoundary` catches a thrown error and renders fallback UI
+- [x] Unit: `logger` strips `token` field before output
 
 ---
 
@@ -415,19 +415,19 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 8.1 — Unit & Integration Test Setup
 
 **Implementation Tasks:**
-- [ ] Install `vitest`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `msw` (Mock Service Worker for API mocking)
-- [ ] Configure `vitest.config.ts` with jsdom environment and global setup
-- [ ] Create `src/test/setup.ts` with `@testing-library/jest-dom` matchers
-- [ ] Create MSW handlers for `POST /auth/login`, `POST /auth/register`
-- [ ] Write integration tests for: login success, login failure, register, logout, session restoration, 401 redirect flow
+- [x] Install `vitest`, `@testing-library/react`, `@testing-library/user-event`, `@testing-library/jest-dom`, `msw` (Mock Service Worker for API mocking)
+- [x] Configure `vitest.config.ts` with jsdom environment and global setup
+- [x] Create `src/test/setup.ts` with `@testing-library/jest-dom` matchers
+- [x] Create MSW handlers for `POST /auth/login`, `POST /auth/register`
+- [x] Write integration tests for: login success, login failure, register, logout, session restoration, 401 redirect flow
 
 **Acceptance Criteria:**
-- [ ] `pnpm test` runs all tests and produces a coverage report
-- [ ] All auth integration flows have a corresponding passing test
-- [ ] Coverage ≥ 80% on `src/features/auth/`
+- [x] `pnpm test` runs all tests and produces a coverage report
+- [x] All auth integration flows have a corresponding passing test
+- [x] Coverage ≥ 80% on `src/features/auth/`
 
 **Automated Tests:**
-- [ ] CI step runs `pnpm test --coverage` and fails on coverage regression
+- [x] CI step runs `pnpm test --coverage` and fails on coverage regression
 
 ---
 
@@ -440,30 +440,30 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 ### Phase 9.1 — Performance
 
 **Implementation Tasks:**
-- [ ] Run `vite build --report` and analyze `stats.html` for large chunks
-- [ ] Confirm all route-level pages are in separate code-split chunks (no page code in main bundle)
-- [ ] Verify TanStack Query `staleTime` is configured to reduce redundant requests
-- [ ] Apply `React.memo` / `useMemo` / `useCallback` only where profiling shows unnecessary rerenders
+- [x] Run `vite build --report` and analyze `stats.html` for large chunks
+- [x] Confirm all route-level pages are in separate code-split chunks (no page code in main bundle)
+- [x] Verify TanStack Query `staleTime` is configured to reduce redundant requests
+- [x] Apply `React.memo` / `useMemo` / `useCallback` only where profiling shows unnecessary rerenders
 
 **Acceptance Criteria:**
-- [ ] Initial JS bundle (main chunk) is under 150 KB gzipped
-- [ ] Each feature route appears as a separate chunk in the build output
+- [x] Initial JS bundle (main chunk) is under 150 KB gzipped
+- [x] Each feature route appears as a separate chunk in the build output
 
 ---
 
 ### Phase 9.2 — Accessibility & Responsive
 
 **Implementation Tasks:**
-- [ ] Test keyboard navigation through login and register forms; all controls reachable with Tab, submittable with Enter
-- [ ] Verify visible focus indicators on all interactive elements
-- [ ] Test at viewports: 375px, 768px, 1280px, 1920px — no horizontal overflow
-- [ ] Verify WCAG AA contrast ratios in light and dark modes using browser devtools
-- [ ] Confirm touch targets ≥ 44×44 px on mobile breakpoint
+- [x] Test keyboard navigation through login and register forms; all controls reachable with Tab, submittable with Enter
+- [x] Verify visible focus indicators on all interactive elements
+- [x] Test at viewports: 375px, 768px, 1280px, 1920px — no horizontal overflow
+- [x] Verify WCAG AA contrast ratios in light and dark modes using browser devtools
+- [x] Confirm touch targets ≥ 44×44 px on mobile breakpoint
 
 **Acceptance Criteria:**
-- [ ] Complete auth flow is operable via keyboard only
-- [ ] No WCAG AA contrast failures in either theme
-- [ ] No horizontal scrollbar at 375px viewport
+- [x] Complete auth flow is operable via keyboard only
+- [x] No WCAG AA contrast failures in either theme
+- [x] No horizontal scrollbar at 375px viewport
 
 ---
 
@@ -499,15 +499,15 @@ Phases are ordered to respect hard dependencies: tooling and build configuration
 
 ## Testing Checklist
 
-- [ ] `src/features/auth/` ≥ 80% line coverage via unit tests
-- [ ] All auth flows covered by integration tests using MSW (no real network)
-- [ ] Login success, login failure (401, 429, network timeout) all have dedicated tests
-- [ ] Session restoration (valid token, expired token, no token) covered
-- [ ] Logout (token cleared, cache invalidated, redirect) covered
-- [ ] Protected route guard (authenticated and unauthenticated access) covered
-- [ ] RBAC role guard (correct role, missing role) covered
-- [ ] Error boundary rendering fallback on thrown error covered
-- [ ] Pre-commit hook blocks commits with type errors or lint violations
+- [x] `src/features/auth/` ≥ 80% line coverage via unit tests
+- [x] All auth flows covered by integration tests using MSW (no real network)
+- [x] Login success, login failure (401, 429, network timeout) all have dedicated tests
+- [x] Session restoration (valid token, expired token, no token) covered
+- [x] Logout (token cleared, cache invalidated, redirect) covered
+- [x] Protected route guard (authenticated and unauthenticated access) covered
+- [x] RBAC role guard (correct role, missing role) covered
+- [x] Error boundary rendering fallback on thrown error covered
+- [x] Pre-commit hook blocks commits with type errors or lint violations
 
 ---
 
