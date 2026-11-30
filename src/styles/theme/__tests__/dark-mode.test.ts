@@ -129,7 +129,7 @@ describe('dark-mode utilities', () => {
   describe('THEME_STORAGE_KEY', () => {
     it('is namespaced to avoid collision with third-party storage', () => {
       expect(THEME_STORAGE_KEY).toContain(':')
-      expect(THEME_STORAGE_KEY).toMatch(/^react-auth-template:/)
+      expect(THEME_STORAGE_KEY).toMatch(/^cash-control-react:/)
     })
   })
 })

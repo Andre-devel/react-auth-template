@@ -1,4 +1,4 @@
-# Implementation Roadmap — react-auth-template
+# Implementation Roadmap — cash-control-react
 
 **Stack:** TypeScript · React 19 · Vite · React Router · Tailwind CSS · Shadcn/ui · Zustand · TanStack Query · Axios · Zod · React Hook Form · Sonner  
 **Architecture:** Stateless JWT · Feature-based · RBAC-ready · Mobile-first  

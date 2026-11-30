@@ -17,7 +17,7 @@ function App() {
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center p-4">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle>React Auth Template</CardTitle>
+          <CardTitle>Cash Control</CardTitle>
         </CardHeader>
         <CardContent>
           <Button onClick={toggleTheme} className="w-full">

@@ -6,7 +6,7 @@ vi.mock('@/styles/theme/dark-mode', () => ({
   resolveTheme: vi.fn((t: string) => (t === 'dark' ? 'dark' : 'light')),
 }))
 
-const AUTH_STORAGE_KEY = 'react-auth-template:auth'
+const AUTH_STORAGE_KEY = 'cash-control-react:auth'
 
 const testUser = {
   id: '1',

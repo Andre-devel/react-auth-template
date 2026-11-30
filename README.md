@@ -1,4 +1,4 @@
-# react-auth-template
+# cash-control-react
 
 A production-ready React authentication template with JWT support, protected routing, and a clean feature-based architecture.
 

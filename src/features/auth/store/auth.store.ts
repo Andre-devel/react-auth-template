@@ -4,7 +4,7 @@ import type { AuthStore, AuthUser } from '@/features/auth/types'
 import type { Theme } from '@/styles/theme/dark-mode'
 import { applyTheme, resolveTheme } from '@/styles/theme/dark-mode'
 
-const AUTH_STORAGE_KEY = 'react-auth-template:auth'
+const AUTH_STORAGE_KEY = 'cash-control-react:auth'
 
 const initialState = {
   token: null,
@@ -18,11 +18,14 @@ export const useAuthStore = create<AuthStore>()(
     (set) => ({
       ...initialState,
 
-      setToken: (token: string) => set({ token, isAuthenticated: true }),
+      setToken: (token: string) =>
+        set({ token, isAuthenticated: true }),
 
-      setUser: (user: AuthUser) => set({ user }),
+      setUser: (user: AuthUser) =>
+        set({ user }),
 
-      clearSession: () => set({ ...initialState }),
+      clearSession: () =>
+        set({ ...initialState }),
 
       setTheme: (theme: Theme) => {
         applyTheme(resolveTheme(theme))

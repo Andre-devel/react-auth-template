@@ -8,7 +8,7 @@ export function ProtectedLayout() {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b border-border h-14 flex items-center justify-between px-4">
-        <span className="font-semibold text-foreground">React Auth Template</span>
+        <span className="font-semibold text-foreground">Cash Control</span>
         <Button variant="ghost" size="sm" onClick={logout}>
           Sign out
         </Button>

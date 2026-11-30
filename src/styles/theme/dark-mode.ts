@@ -1,4 +1,4 @@
-export const THEME_STORAGE_KEY = 'react-auth-template:theme'
+export const THEME_STORAGE_KEY = 'cash-control-react:theme'
 
 export type Theme = 'light' | 'dark' | 'system'
 export type ResolvedTheme = 'light' | 'dark'
